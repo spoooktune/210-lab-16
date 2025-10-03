@@ -4,7 +4,7 @@
 
 using namespace std;
 
-// Color Class: 1 constructor, 4 vars, 3 setters, 3 getters, 1 display function
+// Color Class: 3 constructors, 4 vars, 3 setters, 3 getters, 1 display function
 class Color{
     private:
         int red;
@@ -14,7 +14,11 @@ class Color{
         string name;
 
     public:
-        // Partial constructor initializes name
+        // Default constructor
+        Color();
+        // Parameter constructor
+        Color(string n, int r, int g, int b);
+        // Partial constructor, only requires name
         Color(string n);
         // Inline defs for setters and getters since only one line
         int getRed() const {return red;}
@@ -26,9 +30,28 @@ class Color{
         void print();
 };
 
+// Default Constructor
+Color::Color(){
+    name = "Black";
+    red = 0;
+    green = 0;
+    blue = 0;
+}
+
+// Parameter Constructor
+Color::Color(string n, int r, int g, int b){
+    name = n;
+    red = r;
+    green = g; 
+    blue = b;
+}
+
 // Partial Constructor
 Color::Color(string n){
     name = n;
+    red = 0;
+    green = 0;
+    blue = 0;
 }
 
 // Display function
@@ -39,30 +62,16 @@ void Color::print(){
     cout << "> Green: " << green << endl << endl;
 }
 
-// Creates 4 Color objects, populates with setters, uses print() method to display color info
+// Creates 3 Color objects, each initialized with a unique constructor, info displayed for each
 int main(){
-    Color c1 = Color("Lavender");
-    c1.setRed(207);
-    c1.setGreen(207);
-    c1.setBlue(232);
-
-    Color c2 = Color("Navy Blue");
-    c2.setRed(0);
-    c2.setGreen(0);
-    c2.setBlue(128);
-
+    // default const.
+    Color c1;
+    // param const. 
+    Color c2 = Color("Navy Blue", 0, 0, 128);
+    // partial const.
     Color c3 = Color("Orange");
-    c3.setRed(255);
-    c3.setGreen(131);
-    c3.setBlue(0);
-
-    Color c4 = Color("Mint Green");
-    c4.setRed(152);
-    c4.setGreen(255);
-    c4.setBlue(152);
 
     c1.print();
     c2.print();
     c3.print();
-    c4.print();
 }
